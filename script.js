@@ -15,7 +15,7 @@ const sorpresasAdviento = {
     },
     2: { titulo: "¡Segundo día de diciembre! ✨",
         texto: "Pues... no estoy seguro de que se regala o se da en los calendarios de adviento, así qué, para empezar debo informarte que acabas de ganar unnnn... unnnnn... vale para ir a tomar un cafecito a donde tú quieras (solo debemos cuadrar la fecha jiji). TE AMOOOOOOOOOO ❤️", 
-        img: "cafecito.jpg" },
+        img: "img/cafecito.jpg" },
     3: { titulo: "Día 3 de Diciembre ❤️", texto: "Aquí irá tu sorpresa del día 3...", img: "" },
     4: { titulo: "Día 4 de Diciembre ❄️", texto: "Aquí irá tu sorpresa del día 4...", img: "" },
     5: { titulo: "Día 5 de Diciembre 🎁", texto: "Aquí irá tu sorpresa del día 5...", img: "" },
