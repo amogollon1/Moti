@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moti ❤️</title>
+    <link rel="icon" type="image/jpeg" href="img/icono.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <audio id="musica-cumple" src="song/cumple.mp3" loop></audio>
+
+    <!-- ======================================================= -->
+    <!-- PANTALLA 1: MODO CUMPLEAÑOS TOTAL (28 de Junio)         -->
+    <!-- ======================================================= -->
+    <div id="pantalla-cumpleanios" class="fullscreen-cumple ocultar-pantalla">
+        <button id="btn-musica" class="btn-flotante-musica" onclick="controlarMusica()">
+            <i class="fa-solid fa-music"></i> <span>Reproducir Música</span>
+        </button>
+
+        <div class="cumple-contenido-centrado">
+            <div class="globos-header">🎈🎉¡FELIZ CUMPLEAÑOS AMOR!🎉🎈</div>
+            <h1 class="titulo-cumple"></h1>
+            <p class="dedicatoria-cumple">¡Quiero desearte un muy feliz cumpleaños! Espero sepas lo importante que se ha vuelto esta fecha para mí, porque celebramos tu vida, 
+                es una fecha que me trae muy buenos recuerdos, como el día en que nos conocimos en el parque, luego el año pasado que fue un día muy muy bonito mi amor.
+                Muchas felicidades Nati, te amo muchísimo, eres mi felicidad amor, te adoro. Feliz pumpe.</p>
+
+            <div class="pastel-centrado-wrapper" onclick="soplarVelas()">
+                <div class="velas-fuego" id="fuego-vela">🔥</div>
+                <div class="pastel-reeses">
+                    <div class="crema-superior"></div>
+                    <div class="chocolates-top">
+                        <span class="copete"></span>
+                        <span class="copete"></span>
+                        <span class="copete"></span>
+                        <span class="copete"></span>
+                        <span class="copete"></span>
+                    </div>
+                </div>
+                <div class="cuerpo-pastel">
+                    <div class="linea-galleta"></div>
+                </div>
+            </div>
+
+            <p class="instruccion-pastel">¡Dale clic al pastel de Reese's para soplar la vela!</p>
+            
+            <button class="btn-mas-confeti" onclick="lanzarConfettiExplosivo()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ¡Más Confeti!
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- PANTALLA 2: CALENDARIO DE ADVIENTO NAVIDEÑO             -->
+    <!-- ======================================================= -->
+    <div id="vista-adviento" class="vista-adviento ocultar-pantalla">
+        <button class="btn-volver-inicio" onclick="cerrarAdviento()">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Nuestra Historia
+        </button>
+
+        <div class="adviento-header">
+            <span class="adviento-subtitulo">PARA</span>
+            <h1 class="adviento-nombre">Mi Nati</h1>
+            <p class="adviento-desc">Este diciembre, quiero que te lleves una pequeña sorpresa cada día corazón.</p>
+            <p class="adviento-firma">Con cariño, tu negrito.</p>
+        </div>
+
+        <!-- Cuadrícula estilo Bento de 24 días (se genera desde JS) -->
+        <div id="grid-adviento" class="grid-adviento"></div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- PANTALLA 3: PRINCIPAL DIVIDIDA EN 4 RECTÁNGULOS         -->
+    <!-- ======================================================= -->
+    <div id="main-wrapper" class="dashboard-grid">
+        
+        <!-- 1. ARRIBA IZQUIERDA: Nuestra Historia -->
+        <div class="grid-card card-principal">
+            <h1>Nuestra Historia</h1>
+            <p class="subtitle">El tiempo que llevamos juntos mochi:</p>
+            
+            <div id="contador">Cargando nuestro tiempo...</div>
+
+            <hr>
+
+            <div class="sorpresa-mes">
+                <h2>Otro mes a tu lado</h2>
+                <div id="contenido-mensual"></div>
+            </div>
+        </div>
+
+        <!-- 2. ARRIBA DERECHA: Eventos Especiales (Puerta Adviento + Cumple) -->
+        <div class="grid-card card-eventos">
+            <h2>Eventos especiales</h2>
+            
+            <!-- Puerta Navideña estilo referencia -->
+            <div class="puerta-invitacion-box" onclick="abrirAdviento()">
+                <span class="puerta-kicker">ITS TIIIIIIMMMMME!</span>
+                <p class="puerta-titulo">¡Bienvenida princesa!</p>
+                
+                <div class="puerta-ilustracion">
+                    <div class="puerta-marco">
+                        <div class="puerta-hojas">
+                            <div class="corona-navidad"></div>
+                            <div class="placa-nombre">Nati</div>
+                            <div class="panel-izq"></div>
+                            <div class="panel-der"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <span class="puerta-cta">Abre la puerta jiji</span>
+            </div>
+
+            <!-- Cuenta regresiva cumpleaños -->
+            <div class="cumple-countdown-container">
+                <h3>Cuenta regresiva para tu cumple:</h3>
+                <div id="countdown-cumple" class="cumple-timer">
+                    <div class="timer-box"><span id="cumple-dias">00</span><p>Días</p></div>
+                    <div class="timer-box"><span id="cumple-horas">00</span><p>Horas</p></div>
+                    <div class="timer-box"><span id="cumple-min">00</span><p>Min</p></div>
+                    <div class="timer-box"><span id="cumple-seg">00</span><p>Seg</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ABAJO IZQUIERDA: Nuestras fotitas -->
+        <div class="grid-card card-galeria">
+            <h3>Nuestras fotitas</h3>
+            <p class="instruccion">Dale clic para verlas en grande</p>
+            
+            <div class="grid-cuadrado-perfecto">
+                <div class="polaroid" onclick="ampliarFoto(this)">
+                    <img src="img/hoy1.jpg" alt="Nuestro primer día">
+                    <p class="caption">Nos amo</p>
+                </div>
+                
+                <div class="polaroid" onclick="ampliarFoto(this)">
+                    <img src="img/hoy2.jpg" alt="Cita especial">
+                    <p class="caption">Salí guapo</p>
+                </div>
+
+                <div class="polaroid" onclick="ampliarFoto(this)">
+                    <img src="img/hoy3.jpg" alt="Viaje juntos">
+                    <p class="caption">Hermosa me gustas mucho</p>
+                </div>
+
+                <div class="polaroid" onclick="ampliarFoto(this)">
+                    <img src="img/hoy4.jpg" alt="Momento divertido">
+                    <p class="caption">Que dico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ABAJO DERECHA: Tus Cartas Especiales -->
+        <div class="grid-card card-cartas">
+            <h3>Tus Cartas Especiales</h3>
+            <p class="instruccion">Da clic en un sobre para leer lo que te escribí:</p>
+            <div class="sobres-container">
+                <button class="btn-carta" onclick="abrirCarta(1)">✉️ Carta #1</button>
+                <button class="btn-carta" onclick="abrirCarta(2)">✉️ Carta #2</button>
+                <button class="btn-carta" onclick="abrirCarta(3)">✉️ Carta #3</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CARTAS -->
+    <div id="modal-carta" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarCarta()">&times;</span>
+            <div class="carta-papel">
+                <p id="texto-carta"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SORPRESA DEL CALENDARIO DE ADVIENTO -->
+    <div id="modal-adviento" class="modal">
+        <div class="modal-contenido modal-navideno">
+            <span class="cerrar-modal" onclick="cerrarModalAdviento()">&times;</span>
+            <h3 id="adviento-modal-titulo">Día 1 de Diciembre</h3>
+            <div class="carta-papel">
+                <p id="adviento-modal-texto"></p>
+                <img id="adviento-modal-img" src="" alt="Sorpresa" style="display:none; width:100%; border-radius:10px; margin-top:15px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX FOTOS -->
+    <div id="lightbox" class="modal-lightbox" onclick="cerrarLightbox()">
+        <span class="cerrar-lightbox">&times;</span>
+        <img id="img-ampliada" src="" alt="Foto ampliada">
+        <p id="caption-ampliado"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+// 1. CONFIGURACIÓN DE FECHAS (Año, Mes-1, Día)
+const fechaInicio = new Date(2025, 4, 3, 0, 0, 0); // 3 de mayo de 2025
+const MES_CUMPLE = 6;  // Junio
+const DIA_CUMPLE = 28; // 28 de Junio
+
+// =========================================================================
+// 🎄 SORPRESAS DEL CALENDARIO DE ADVIENTO (1 AL 24 DE DICIEMBRE)
+// Rellena cada día con su mensaje (y opcionalmente ruta de imagen en 'img')
+// =========================================================================
+const sorpresasAdviento = {
+    1: {
+        titulo: "¡Inicia la época más bonita del año mi amor! 🎄",
+        texto: "¡Feliz 1 de diciembre mi amor! Me gustaría decir que fue mi idea y que soy genial, pero he de admitir que tú eres un poco más genial. Te hago entrega de tu calendario de adviento, espero te guste, lo disfrutes y que sea lo que esperabas y un poco más, te amo corazón. Eres mi regalo favorito de todos los días. ❤️",
+        img: "img/casitaNavidad.jpg"
+    },
+    2: { titulo: "¡Segundo día de diciembre! ✨",
+        texto: "Pues... no estoy seguro de que se regala o se da en los calendarios de adviento, así qué, para empezar debo informarte que acabas de ganar unnnn... unnnnn... vale para ir a tomar un cafecito a donde tú quieras (solo debemos cuadrar la fecha jiji). TE AMOOOOOOOOOO ❤️", 
+        img: "cafecito.jpg" },
+    3: { titulo: "Día 3 de Diciembre ❤️", texto: "Aquí irá tu sorpresa del día 3...", img: "" },
+    4: { titulo: "Día 4 de Diciembre ❄️", texto: "Aquí irá tu sorpresa del día 4...", img: "" },
+    5: { titulo: "Día 5 de Diciembre 🎁", texto: "Aquí irá tu sorpresa del día 5...", img: "" },
+    6: { titulo: "Día 6 de Diciembre 🌟", texto: "Aquí irá tu sorpresa del día 6...", img: "" },
+    7: { titulo: "Día 7 de Diciembre 🕯️", texto: "Aquí irá tu sorpresa del día 7...", img: "" },
+    8: { titulo: "Día 8 de Diciembre 🥰", texto: "Aquí irá tu sorpresa del día 8...", img: "" },
+    9: { titulo: "Día 9 de Diciembre 🎶", texto: "Aquí irá tu sorpresa del día 9...", img: "" },
+    10: { titulo: "Día 10 de Diciembre 🍫", texto: "Aquí irá tu sorpresa del día 10...", img: "" },
+    11: { titulo: "Día 11 de Diciembre 💕", texto: "Aquí irá tu sorpresa del día 11...", img: "" },
+    12: { titulo: "Día 12 de Diciembre ⛄", texto: "Aquí irá tu sorpresa del día 12...", img: "" },
+    13: { titulo: "Día 13 de Diciembre ✨", texto: "Aquí irá tu sorpresa del día 13...", img: "" },
+    14: { titulo: "Día 14 de Diciembre 🎄", texto: "Aquí irá tu sorpresa del día 14...", img: "" },
+    15: { titulo: "Día 15 de Diciembre ❤️", texto: "Aquí irá tu sorpresa del día 15...", img: "" },
+    16: { titulo: "Día 16 de Diciembre 🌟", texto: "Aquí irá tu sorpresa del día 16...", img: "" },
+    17: { titulo: "Día 17 de Diciembre 🧸", texto: "Aquí irá tu sorpresa del día 17...", img: "" },
+    18: { titulo: "Día 18 de Diciembre ❄️", texto: "Aquí irá tu sorpresa del día 18...", img: "" },
+    19: { titulo: "Día 19 de Diciembre 💌", texto: "Aquí irá tu sorpresa del día 19...", img: "" },
+    20: { titulo: "Día 20 de Diciembre 🎅", texto: "Aquí irá tu sorpresa del día 20...", img: "" },
+    21: { titulo: "Día 21 de Diciembre ✨", texto: "Aquí irá tu sorpresa del día 21...", img: "" },
+    22: { titulo: "Día 22 de Diciembre 💖", texto: "Aquí irá tu sorpresa del día 22...", img: "" },
+    23: { titulo: "Día 23 de Diciembre 🎄", texto: "Aquí irá tu sorpresa del día 23...", img: "" },
+    24: { titulo: "Día 24: ¡EL GRAN DÍA! 🎁✨", texto: "¡Feliz Navidad mi amor! Gracias por hacer de este año el mejor de mi vida...", img: "" }
+};
+
+// Orden estilo Bento equilibrado (24 días = 30 celdas exactas en 5 columnas x 6 filas)
+const layoutAdviento = [
+    { dia: 7,  estilo: "casilla-crema" },
+    { dia: 15, estilo: "casilla-vino" },
+    { dia: 1,  estilo: "casilla-roja span-col-2" },
+    { dia: 22, estilo: "casilla-crema" },
+    { dia: 24, estilo: "casilla-24" }, // Ocupa 2x2 (4 celdas)
+    { dia: 4,  estilo: "casilla-crema" },
+    { dia: 13, estilo: "casilla-crema span-row-2" }, // Ocupa 1x2 (2 celdas)
+    { dia: 9,  estilo: "casilla-roja span-col-2" },  // Ocupa 2x1 (2 celdas)
+    { dia: 10, estilo: "casilla-roja" },
+    { dia: 20, estilo: "casilla-vino" },
+    { dia: 18, estilo: "casilla-crema" },
+    { dia: 2,  estilo: "casilla-roja" },
+    { dia: 11, estilo: "casilla-crema" },
+    { dia: 6,  estilo: "casilla-vino" },
+    { dia: 19, estilo: "casilla-roja" },
+    { dia: 3,  estilo: "casilla-crema" },
+    { dia: 14, estilo: "casilla-roja" },
+    { dia: 8,  estilo: "casilla-vino" },
+    { dia: 21, estilo: "casilla-crema" },
+    { dia: 5,  estilo: "casilla-roja" },
+    { dia: 16, estilo: "casilla-crema" },
+    { dia: 12, estilo: "casilla-vino" },
+    { dia: 23, estilo: "casilla-roja" },
+    { dia: 17, estilo: "casilla-crema" }
+];
+
+function renderizarCalendarioAdviento() {
+    const grid = document.getElementById("grid-adviento");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    const hoy = new Date();
+    const mesActual = hoy.getMonth() + 1; // Diciembre = 12
+    const diaActual = hoy.getDate();
+
+    layoutAdviento.forEach(item => {
+        const casilla = document.createElement("div");
+        casilla.className = `casilla-adviento ${item.estilo}`;
+
+        // Verificar si el día ya está desbloqueado (solo en diciembre y día <= hoy)
+        const desbloqueado = (mesActual === 12 && diaActual >= item.dia);
+
+        if (desbloqueado) {
+            casilla.classList.add("casilla-abierta");
+        }
+
+        if (item.dia === 24) {
+            casilla.innerHTML = `
+                <span class="etiqueta-gran-dia">¡¿Qué será?!</span>
+                <span class="estado-candado">${desbloqueado ? "🔓" : "🔒"}</span>
+                <span class="numero-dia">24</span>
+            `;
+        } else {
+            casilla.innerHTML = `
+                <span class="estado-candado">${desbloqueado ? "✨" : "🔒"}</span>
+                <span>${item.dia}</span>
+            `;
+        }
+
+        casilla.addEventListener("click", () => abrirDiaAdviento(item.dia, desbloqueado));
+        grid.appendChild(casilla);
+    });
+}
+
+function abrirDiaAdviento(dia, desbloqueado) {
+    const modal = document.getElementById("modal-adviento");
+    const titulo = document.getElementById("adviento-modal-titulo");
+    const texto = document.getElementById("adviento-modal-texto");
+    const img = document.getElementById("adviento-modal-img");
+
+    if (!desbloqueado) {
+        titulo.innerText = `🔒 Día ${dia} de Diciembre`;
+        texto.innerText = `¡Todavía no es ${dia} de diciembre mi amor! No seas desesperadita ❤️.`;
+        img.style.display = "none";
+    } else {
+        const sorpresa = sorpresasAdviento[dia];
+        titulo.innerText = sorpresa.titulo;
+        texto.innerText = sorpresa.texto;
+        if (sorpresa.img) {
+            img.src = sorpresa.img;
+            img.style.display = "block";
+        } else {
+            img.style.display = "none";
+        }
+        lanzarConfettiExplosivo();
+    }
+
+    modal.style.display = "flex";
+}
+
+function cerrarModalAdviento() {
+    document.getElementById("modal-adviento").style.display = "none";
+}
+
+function abrirAdviento() {
+    renderizarCalendarioAdviento();
+    document.getElementById("vista-adviento").classList.remove("ocultar-pantalla");
+}
+
+function cerrarAdviento() {
+    document.getElementById("vista-adviento").classList.add("ocultar-pantalla");
+}
+
+// 2. CONTROL DEL CAMBIO DE PANTALLA TOTAL (CUMPLEAÑOS)
+function evaluarPantallaCumpleanios() {
+    const hoy = new Date();
+    const mesActual = hoy.getMonth() + 1;
+    const diaActual = hoy.getDate();
+
+    const pantallaCumple = document.getElementById("pantalla-cumpleanios");
+    const pantallaAniversario = document.getElementById("main-wrapper");
+
+    if (mesActual === MES_CUMPLE && diaActual === DIA_CUMPLE) {
+        pantallaCumple.classList.remove("ocultar-pantalla");
+        pantallaAniversario.classList.add("ocultar-pantalla");
+        document.body.style.overflowX = "hidden";
+
+        setTimeout(() => {
+            lanzarConfettiExplosivo();
+            setTimeout(lanzarConfettiExplosivo, 800);
+        }, 500);
+
+        crearLluviaDeFotos();
+        iniciarLluviaDeGlobos();
+    } else {
+        pantallaCumple.classList.add("ocultar-pantalla");
+        pantallaAniversario.classList.remove("ocultar-pantalla");
+    }
+}
+
+function iniciarLluviaDeGlobos() {
+    const coloresGlobos = [
+        'rgba(255, 105, 180, 0.75)',
+        'rgba(255, 182, 193, 0.75)',
+        'rgba(255, 218, 185, 0.75)',
+        'rgba(224, 187, 228, 0.75)',
+        'rgba(255, 253, 171, 0.75)'
+    ];
+
+    setInterval(() => {
+        if (document.getElementById("pantalla-cumpleanios").classList.contains("ocultar-pantalla")) return;
+
+        const globo = document.createElement("div");
+        globo.classList.add("globo-flotante");
+
+        const colorAleatorio = coloresGlobos[Math.floor(Math.random() * coloresGlobos.length)];
+        const posicionX = Math.random() * 90 + 5;
+        const escala = Math.random() * 0.5 + 0.7;
+        const duracion = Math.random() * 5 + 8;
+
+        globo.style.backgroundColor = colorAleatorio;
+        globo.style.left = `${posicionX}%`;
+        globo.style.transform = `scale(${escala})`;
+        globo.style.animationDuration = `${duracion}s`;
+
+        const hilo = document.createElement("div");
+        hilo.classList.add("hilo-globo");
+        globo.appendChild(hilo);
+
+        document.body.appendChild(globo);
+        setTimeout(() => globo.remove(), duracion * 1000);
+    }, 1200);
+}
+
+function crearLluviaDeFotos() {
+    const pantallaCumple = document.getElementById("pantalla-cumpleanios");
+    const fotosCumpleanios = [
+        { src: 'img/abrazoJaviJuli.jpg', cap: '¡Te amamos mi amor!' },
+        { src: 'img/abrazoJMBR.jpg', cap: 'Nada se compara con tus abrazos baby.' },
+        { src: 'img/cumple17.jpg', cap: 'Que emocionante es celebrar tu vida mi amor ❤️.' },
+        { src: 'img/estampasVR.jpg', cap: '¡Muchas gracias por formar parte de estos momentos tan importantes para mi!' },
+        { src: 'img/muertoMascarilla.jpg', cap: 'Eres mi lugar seguro, gracias por dejarme entrar en tu corazón.' },
+        { src: 'img/piscina.jpg', cap: 'Haces los días especiales mucho más especiales ❤️.' }
+    ];
+
+    setInterval(() => {
+        if (pantallaCumple.classList.contains("ocultar-pantalla")) return;
+
+        const fotoAleatoria = fotosCumpleanios[Math.floor(Math.random() * fotosCumpleanios.length)];
+        const elementoFoto = document.createElement("div");
+        elementoFoto.classList.add("foto-cayendo");
+        
+        const posicionX = Math.random() * 80 + 5;
+        elementoFoto.style.left = `${posicionX}%`;
+        const duracion = Math.random() * 4 + 6;
+        elementoFoto.style.animationDuration = `${duracion}s`;
+        const rotacion = Math.random() * 30 - 15;
+        elementoFoto.style.transform = `rotate(${rotacion}deg)`;
+
+        elementoFoto.innerHTML = `<img src="${fotoAleatoria.src}" alt="Foto flotante">`;
+        elementoFoto.addEventListener("click", function() {
+            const lightbox = document.getElementById("lightbox");
+            document.getElementById("img-ampliada").src = fotoAleatoria.src;
+            document.getElementById("caption-ampliado").innerText = fotoAleatoria.cap;
+            lightbox.style.display = "flex";
+        });
+
+        pantallaCumple.appendChild(elementoFoto);
+        setTimeout(() => elementoFoto.remove(), duracion * 1000);
+    }, 2500); 
+}
+
+// 3. CONTADOR EN TIEMPO REAL
+function actualizarContador() {
+    const ahora = new Date();
+    const diferenciaMilisegundos = ahora - fechaInicio;
+
+    const segundosTotales = Math.floor(diferenciaMilisegundos / 1000);
+    const minutosTotales = Math.floor(segundosTotales / 60);
+    const horasTotales = Math.floor(minutosTotales / 60);
+
+    let años = ahora.getFullYear() - fechaInicio.getFullYear();
+    let meses = ahora.getMonth() - fechaInicio.getMonth();
+    let dias = ahora.getDate() - fechaInicio.getDate();
+
+    if (dias < 0) {
+        meses--;
+        const mesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0);
+        dias += mesAnterior.getDate();
+    }
+    if (meses < 0) {
+        años--;
+        meses += 12;
+    }
+
+    const horas = horasTotales % 24;
+    const minutos = minutosTotales % 60;
+    const segundos = segundosTotales % 60;
+
+    const contadorDiv = document.getElementById("contador");
+    if (contadorDiv) {
+        contadorDiv.innerHTML = `
+            <div class="tiempo-bloque"><span>${años}</span> Años</div>
+            <div class="tiempo-bloque"><span>${meses}</span> Meses</div>
+            <div class="tiempo-bloque"><span>${dias}</span> Días</div>
+            <div class="tiempo-bloque"><span>${horas}</span> Horas</div>
+            <div class="tiempo-bloque"><span>${minutos}</span> Min</div>
+            <div class="tiempo-bloque"><span>${segundos}</span> Seg</div>
+        `;
+    }
+    return (años * 12) + meses;
+}
+
+// 4. LÓGICA MENSUAL
+function cargarContenidoMensual(mesesTotales) {
+    const contenedor = document.getElementById("contenido-mensual");
+    if (!contenedor) return;
+    
+    switch(mesesTotales) {
+        case 12:
+            contenedor.innerHTML = `
+                <h3>¡Feliz 1 Año Juntos!</h3>
+                <p>Es increíble pensar en todo el tiempo que un año significa mi amor, es algo que jamás imaginé vivir con alguien y que ahora no puedo imaginar si no es contigo.</p>
+            `;
+            break;
+        case 13:
+            contenedor.innerHTML = `
+                <h3>¡Felices 13 meses mi amor! 🥰</h3>
+                <p>¡Hola mi amor! Esta vez mi carta es un poco diferente, ya que no es física, pero es la primera que te daré por acá. Mi amor este es nuestro décimo tercer mes como pareja y estoy muy feliz de poder decirlo mi amor. Te amo mucho mi amor, felices 13 meses.</p>
+            `;
+            break;
+        default:
+            contenedor.innerHTML = `
+                <h3>Un día más a tu lado 💕</h3>
+                <p>Cada segundo contigo cuenta de una manera única.</p>
+            `;
+    }
+}
+
+// 5. CARTAS
+const misCartas = {
+    1: "Hola mi amor, espero te guste mucho esta pequeña página donde podremos poner algunas de las fotos y llevar un contador de cuanto tiempo llevamos siendo pareja. TE AMOS SIXSEVEN MILLONES MÁS.",
+    2: "Hola mi amor, hoy la pasé muy bien, fue como dar un gran suspiro luego de unos días llenos de emociones un poco agridulces, extrañaba tanto sentarme contigo a platicar (comer jiji), olvidarnos un poco del mundo y disfrutar de nuestro mundo, el cual poco a poco vamos construyendo y mejorando para volverlo en ese que tanto soñamos. Te amo.",
+    3: "Si lees esto mandame un audio rapeando sobre kiki, hachi, alejandrinho y yo. Te amo pequitas."
+};
+
+function abrirCarta(numeroCarta) {
+    const modal = document.getElementById("modal-carta");
+    document.getElementById("texto-carta").innerText = misCartas[numeroCarta];
+    modal.style.display = "flex";
+}
+
+function cerrarCarta() {
+    document.getElementById("modal-carta").style.display = "none";
+}
+
+// 6. EVENTOS CUMPLEAÑOS Y LIGHTBOX
+function soplarVelas() {
+    const fuego = document.getElementById("fuego-vela");
+    if (fuego && fuego.style.display !== "none") {
+        fuego.style.display = "none";
+        for(let i=0; i<3; i++) setTimeout(lanzarConfettiExplosivo, i * 300);
+    }
+}
+
+function lanzarConfettiExplosivo() {
+    if (typeof confetti === 'function') {
+        confetti({ particleCount: 180, spread: 100, origin: { y: 0.55 } });
+    }
+}
+
+function controlarMusica() {
+    const audio = document.getElementById("musica-cumple");
+    const btn = document.getElementById("btn-musica");
+    if (audio && btn) {
+        if (audio.paused) {
+            audio.play().catch(e => console.log("Interacción requerida primero"));
+            btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Pausar Música</span>';
+        } else {
+            audio.pause();
+            btn.innerHTML = '<i class="fa-solid fa-music"></i> <span>Reproducir Música</span>';
+        }
+    }
+}
+
+function ampliarFoto(elementoPolaroid) {
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("img-ampliada").src = elementoPolaroid.querySelector("img").src;
+    document.getElementById("caption-ampliado").innerText = elementoPolaroid.querySelector(".caption").innerText;
+    lightbox.style.display = "flex";
+}
+
+function cerrarLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modalCarta = document.getElementById("modal-carta");
+    const modalAdviento = document.getElementById("modal-adviento");
+    if (event.target == modalCarta) modalCarta.style.display = "none";
+    if (event.target == modalAdviento) modalAdviento.style.display = "none";
+}
+
+function actualizarCuentaRegresivaCumple() {
+    const ahora = new Date();
+    const añoActual = ahora.getFullYear();
+    let fechaCumple = new Date(añoActual, 5, 28, 0, 0, 0);
+
+    if (ahora > fechaCumple) fechaCumple.setFullYear(añoActual + 1);
+
+    const diferencia = fechaCumple - ahora;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    const dEl = document.getElementById('cumple-dias');
+    if (dEl) {
+        dEl.innerText = dias.toString().padStart(2, '0');
+        document.getElementById('cumple-horas').innerText = horas.toString().padStart(2, '0');
+        document.getElementById('cumple-min').innerText = minutos.toString().padStart(2, '0');
+        document.getElementById('cumple-seg').innerText = segundos.toString().padStart(2, '0');
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    evaluarPantallaCumpleanios();
+    const mesesCumplidos = actualizarContador();
+    cargarContenidoMensual(mesesCumplidos);
+    setInterval(actualizarContador, 1000);
+    setInterval(actualizarCuentaRegresivaCumple, 1000);
+    actualizarCuentaRegresivaCumple();
+});
