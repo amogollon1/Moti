@@ -49,8 +49,14 @@ const sorpresasAdviento = {
     13: { titulo: "Día 13 de Diciembre ✨", 
          texto: "Hola, amor, buenas noches. Ya es 13 de diciembre, faltan 11 días para Noche buena. Hoy, amor, ya tengo noticias de parte de tu regalito. Ya lo verás, amorcito, ya lo verás y ya comprenderás, mi amor, ya lo verás. Pues hoy quería saludarte, preguntarte, amor, ¿cómo te fue en el trabajo? Me tenés que contar ya de una vez, amor, sin trampa ni cartón, amorcito. Hoy domingo, bueno, me imagino que vas cansada, ¿verdad? Obviamente. Pero me gustaría, si te parece, ver una película tal vez, si no es demasiado tarde, o ver un par de videos en YouTube o jugar un ratito, ya sea Minecraft, ya sea Clash, porque te extraño, amor, y pues me gustaría pasar un buen rato contigo. Gracias por todo el esfuerzo que estás haciendo, porque sé que estar trabajando pues tampoco es la muerte, pero sé que es cansado, es cansado, quiere ganas y más cuando uno sabe que lo está haciendo porque quiere, porque en realidad uno no quiere, pero dice quiero, pero no quiero, ¿me entendés? Entonces, muchos éxitos, amor. Espero hoy todo te haya salido muy bien. Espero podamos jugar y platicar un ratito ahorita en la noche. Te amo mucho, cielo. Te amo.", 
          img: "" },
-    14: { titulo: "Día 14 de Diciembre 🎄", texto: "Aquí irá tu sorpresa del día 14...", img: "" },
-    15: { titulo: "Día 15 de Diciembre ❤️", texto: "Aquí irá tu sorpresa del día 15...", img: "" },
+    14: { 
+        titulo: "Día 14 de Diciembre 🎄", 
+        texto: "Hola amorcitoooo, hoyyy hoyyy estamos a 10 días de noche buena, ya mero cae la mera mera amor noche. Amor hoy no nos veremos todo el día, pero podremos vernos en la noche y amarnos mucho. Para hoyyy no sé que proponerte, puedo decirte qué Angie tiene un regalo para ti y que yo tengo otro para ti y que te amo y que tu a mi y que te extraño y que me gustas mucho y que eres el mejor regalo que la vida me dio, te amo mi amor, te amo mucho ❤️.", 
+        img: "" 
+    },
+    15: { titulo: "Día 15 de Diciembre ❤️", 
+         texto: "HOLA HOY ES 15 COMO LA INDEPENDENCIA, PERO EN DICIEMBRE, HOY TENGO QUE IR AL CARDIOLOGO yyyy luego a dolarcity y luegoooo tal vezzzzzz vayaaaa aaaaa verteeee oooo a traerte, pero solo tal vez, aun no sé. Espero que tengas un excelente día mi amor, que hayas logrado descansar y que estés ready ñara darle con todo YA CASI NOS PAGAN, te amo amorcito. ¡ERES LA MEJOR Y PUEDES CON TODO! Algo me dice que no encontrarás a Pales 😛. TE AMO ❤️.", 
+         img: "" },
     16: { titulo: "Día 16 de Diciembre 🌟", texto: "Aquí irá tu sorpresa del día 16...", img: "" },
     17: { titulo: "Día 17 de Diciembre 🧸", texto: "Aquí irá tu sorpresa del día 17...", img: "" },
     18: { titulo: "Día 18 de Diciembre ❄️", texto: "Aquí irá tu sorpresa del día 18...", img: "" },
